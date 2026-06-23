@@ -1,0 +1,18 @@
+{
+  "name": "@argus/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/index.ts",
+    "ingest": "tsx src/ingest.ts",
+    "alerts": "tsx src/alerts/engine.ts"
+  },
+  "dependencies": {
+    "@argus/core": "workspace:*",
+    "@argus/db": "workspace:*",
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.6.14"
+  }
+}

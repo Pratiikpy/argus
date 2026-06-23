@@ -1,0 +1,5 @@
+packages:
+  - "packages/*"
+  - "apps/api"
+  # apps/web is a standalone bun-managed TanStack Start app (its own lockfile);
+  # excluded from the pnpm workspace on purpose.
