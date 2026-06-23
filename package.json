@@ -17,6 +17,9 @@
     "ingest": "tsx --env-file=.env apps/api/src/ingest.ts",
     "alerts": "tsx --env-file=.env apps/api/src/alerts/engine.ts",
     "api": "tsx --env-file=.env apps/api/src/index.ts",
+    "start:api": "tsx apps/api/src/index.ts",
+    "start:alerts": "tsx apps/api/src/alerts/engine.ts",
+    "start:ingest": "tsx apps/api/src/ingest.ts",
     "simulate": "tsx scripts/simulate-calls.ts"
   },
   "devDependencies": {

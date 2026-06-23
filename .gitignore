@@ -6,4 +6,6 @@ dist/
 *.tsbuildinfo
 .turbo/
 coverage/
+.vercel
+.output/
 .DS_Store
