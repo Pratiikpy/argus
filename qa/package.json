@@ -1,0 +1,11 @@
+{
+  "name": "argus-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "qa": "node run-qa.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

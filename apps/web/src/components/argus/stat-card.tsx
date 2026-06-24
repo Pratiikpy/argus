@@ -65,10 +65,14 @@ export function Sparkline({
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = max - min || 1;
-  const step = w / (values.length - 1);
-  const pts = values
-    .map((v, i) => `${i * step},${height - ((v - min) / range) * (height - 4) - 2}`)
-    .join(" ");
+  const n = values.length;
+  const y = (v: number) => height - ((v - min) / range) * (height - 4) - 2;
+  // A single data point can't form a line segment; draw a flat line across the
+  // full width instead of dividing by (n-1)=0 (which yields NaN polyline points).
+  const pts =
+    n === 1
+      ? `0,${y(values[0]!)} ${w},${y(values[0]!)}`
+      : values.map((v, i) => `${i * (w / (n - 1))},${y(v)}`).join(" ");
   const color = variant === "danger" ? "var(--color-destructive)" : "var(--color-primary)";
   return (
     <svg viewBox={`0 0 ${w} ${height}`} className="h-8 w-full" preserveAspectRatio="none">

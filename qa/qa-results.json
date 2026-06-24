@@ -1,0 +1,229 @@
+{
+  "base": "https://web-pratiikpys-projects.vercel.app",
+  "startedAt": "2026-06-24T09:18:34.301Z",
+  "pages": [
+    {
+      "viewport": "desktop",
+      "route": "/",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-landing.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/pricing",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-pricing.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/docs",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-docs.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/brand-kit",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-brand-kit.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/manifesto",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-manifesto.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/changelog",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-changelog.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/p/9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-dashboard-demo.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/p/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4?net=mainnet",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-dashboard-live.png"
+    },
+    {
+      "viewport": "desktop",
+      "route": "/p/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/ix/ix_bb64facc?net=mainnet",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/desktop-instruction-live.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-landing.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/pricing",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-pricing.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/docs",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-docs.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/brand-kit",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-brand-kit.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/manifesto",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-manifesto.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/changelog",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-changelog.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/p/9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-dashboard-demo.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/p/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4?net=mainnet",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-dashboard-live.png"
+    },
+    {
+      "viewport": "mobile",
+      "route": "/p/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4/ix/ix_bb64facc?net=mainnet",
+      "status": 200,
+      "consoleErrors": [],
+      "reqFailed": [],
+      "shot": "proof/mobile-instruction-live.png"
+    }
+  ],
+  "api": [
+    {
+      "name": "GET /v1/health 200 ok",
+      "pass": true,
+      "detail": "{\"ok\":true,\"network\":\"mainnet\"}"
+    },
+    {
+      "name": "GET program meta 200",
+      "pass": true,
+      "detail": "network=mainnet"
+    },
+    {
+      "name": "GET overview has data",
+      "pass": true,
+      "detail": "calls30d=238 err%=64.7"
+    },
+    {
+      "name": "GET instructions non-empty",
+      "pass": true,
+      "detail": "count=7"
+    },
+    {
+      "name": "GET recent array",
+      "pass": true,
+      "detail": "count=10"
+    },
+    {
+      "name": "GET calls-per-hour array",
+      "pass": true,
+      "detail": "points=1"
+    },
+    {
+      "name": "GET callers-per-day array",
+      "pass": true,
+      "detail": "points=1"
+    },
+    {
+      "name": "GET ix stat 200",
+      "pass": true,
+      "detail": "calls=77"
+    },
+    {
+      "name": "GET ix errors array",
+      "pass": true,
+      "detail": "codes=2"
+    },
+    {
+      "name": "GET ix failures array",
+      "pass": true,
+      "detail": "count=10"
+    },
+    {
+      "name": "unregistered program -> 404",
+      "pass": true,
+      "detail": "status=404 ghost=6Dimj2zt…"
+    },
+    {
+      "name": "not-a-program register -> 422",
+      "pass": true,
+      "detail": "status=422 This address is not a deployed program on mainnet"
+    },
+    {
+      "name": "malformed IDL -> 422",
+      "pass": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "alert without ownership -> 403",
+      "pass": true,
+      "detail": "status=403"
+    }
+  ],
+  "finishedAt": "2026-06-24T09:20:16.630Z",
+  "summary": {
+    "pages": 18,
+    "pagesClean": 18,
+    "apiPass": 14,
+    "apiTotal": 14
+  }
+}

@@ -36,7 +36,11 @@ export async function getUpgradeAuthority(
   const program = new PublicKey(programId);
 
   const programAccount = await connection.getAccountInfo(program);
-  if (!programAccount) return { exists: false, upgradeAuthority: null, isImmutable: true };
+  // A real program account is executable. Wallets and token mints exist but are
+  // NOT executable — reject them as "not a deployed program" (PRD §6.1).
+  if (!programAccount || !programAccount.executable) {
+    return { exists: false, upgradeAuthority: null, isImmutable: true };
+  }
 
   // Non-upgradeable (native or finalized) programs have no ProgramData PDA.
   if (!programAccount.owner.equals(BPF_UPGRADEABLE_LOADER)) {

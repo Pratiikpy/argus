@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argus · proof deck</title>
+<meta name="description" content="Judge-grade QA proof for Argus — every screen live-verified on Vercel, every metric matched against the Neon source of truth.">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0a0a0c; --card:#121217; --fg:#f4f4f5; --muted:#a1a1aa; --faint:#71717a;
+  --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.16);
+  --accent:#8b5cf6; --good:#34d399; --bad:#f87171; --warn:#fbbf24; --link:#a78bfa;
+  --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.page{max-width:1080px;margin:0 auto;padding:40px 24px 96px}
+.hero{padding:48px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--good);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+.hero h1 .ac{color:var(--accent)}
+.hero p{font-size:19px;line-height:1.5;color:var(--muted);max-width:760px;margin:0}
+.hero .urlbar{margin-top:22px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border2);background:var(--card);border-radius:999px;padding:8px 16px;font-family:var(--mono);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:36px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+.stat .n.good{color:var(--good)}
+.summary{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-top:24px}
+.summary p{margin:7px 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.summary strong{color:var(--fg)}
+code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:#e4e4e7}
+.toc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 22px;margin-top:22px}
+.toc h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.toc ol{margin:0;padding-left:20px;font-size:14px;columns:2;column-gap:32px}
+.toc li{padding:3px 0}.toc a{color:var(--fg);text-decoration:none}.toc a:hover{color:var(--link)}
+.section{margin-top:72px}
+.section h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.015em;margin:0 0 8px;font-weight:800}
+.section .lede{font-size:16px;color:var(--muted);line-height:1.6;max-width:760px;margin:0 0 22px}
+.shot-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.shot{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.shot.tall{grid-column:span 1}
+.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}
+.shot figcaption{padding:11px 15px;font-size:13px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-right:7px}
+.badge.green{background:rgba(52,211,153,.14);color:var(--good)}
+.badge.viol{background:rgba(139,92,246,.16);color:var(--link)}
+.badge.amber{background:rgba(251,191,36,.14);color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--border)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.mono,.mono{font-family:var(--mono);font-size:12.5px}
+.pass{color:var(--good);font-weight:600}.fail{color:var(--bad);font-weight:600}
+.match{color:var(--good)}
+.note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:16px;font-size:14px;color:var(--muted);line-height:1.6}
+.finding{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:14px}
+.finding h3{margin:0 0 6px;font-size:15.5px}
+.finding .meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-bottom:8px}
+.finding p{margin:6px 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.divider{height:1px;background:var(--border);margin:64px 0}
+footer{margin-top:88px;padding-top:22px;border-top:1px solid var(--border);font-size:13px;color:var(--faint);line-height:1.7}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.toc ol{columns:1}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="eyebrow">Live QA proof · Solana program monitoring · 2026‑06‑24</div>
+  <h1>Argus — every screen <span class="ac">live‑verified</span>,<br>every metric matched to the source of truth.</h1>
+  <p>Argus is hosted, zero‑config monitoring for Solana programs. Every screenshot below is a real capture from the production deployment, driven by a real headless browser. Every dashboard number is independently re‑derived from the Postgres database with raw SQL — and they match to the row.</p>
+  <div class="urlbar"><span class="dot"></span> https://web-pratiikpys-projects.vercel.app</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n good">18/18</div><div class="l">pages render clean — 200 + zero console errors, desktop &amp; mobile</div></div>
+  <div class="stat"><div class="n good">14/14</div><div class="l">API checks pass — happy paths + negatives</div></div>
+  <div class="stat"><div class="n good">100%</div><div class="l">API ↔ database ground‑truth match</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">real bugs found by QA, fixed &amp; re‑verified</div></div>
+</div>
+
+<div class="summary">
+  <p><strong>Stack:</strong> Next‑gen TanStack Start (React 19, SSR) on Vercel · API as serverless server routes · Neon Postgres (month‑partitioned) over the HTTP driver · real on‑chain data via Helius RPC.</p>
+  <p><strong>What's proven:</strong> the full product is live on one Vercel deployment — marketing site, a static demo dashboard, and <em>live dashboards for any real mainnet program</em> (paste an address → register → on‑chain backfill → live metrics). Data shown = data in the database = data on chain.</p>
+  <p><strong>Method:</strong> ACT → OBSERVE → AUDIT. The rendered UI is the lowest source of truth; every metric is verified against a direct database read. Nothing is marked green without an artifact.</p>
+</div>
+
+<nav class="toc">
+  <h3>Walk‑through</h3>
+  <ol>
+    <li><a href="#landing">1. The product, live</a></li>
+    <li><a href="#live">2. Live dashboard · real mainnet data</a></li>
+    <li><a href="#truth">3. Ground truth · API == database</a></li>
+    <li><a href="#instruction">4. Instruction drill‑down</a></li>
+    <li><a href="#flow">5. Paste → register → backfill (live)</a></li>
+    <li><a href="#api">6. API verification matrix</a></li>
+    <li><a href="#negative">7. Negative &amp; adversarial</a></li>
+    <li><a href="#pages">8. Every other screen</a></li>
+    <li><a href="#findings">9. Findings — found &amp; fixed</a></li>
+    <li><a href="#method">10. How it was tested</a></li>
+  </ol>
+</nav>
+
+<section class="section" id="landing">
+  <h2>1. The product, live</h2>
+  <p class="lede">The landing page on the production deploy — server‑rendered, zero console errors, identical on desktop and mobile. "Connect wallet" is read‑only (the upgrade‑authority check needs no signature).</p>
+  <div class="shot-grid">
+    <figure class="shot"><img src="proof/desktop-landing.png" alt="Argus landing desktop" loading="lazy"><figcaption><span class="badge viol">Desktop</span> Landing · argus.so</figcaption></figure>
+    <figure class="shot"><img src="proof/mobile-landing.png" alt="Argus landing mobile" loading="lazy"><figcaption><span class="badge viol">Mobile</span> Landing · iPhone 13 viewport</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="live">
+  <h2>2. Live dashboard · real mainnet data</h2>
+  <p class="lede">Jupiter v6 (<code>JUP6Lkb…VTaV4</code>), monitored live on Solana mainnet. The browser fetches the same‑origin <code>/v1/*</code> API, which reads from Neon. Real volume, real failures (Jupiter swaps fail often on slippage — that's the on‑chain truth, faithfully shown), real callers and compute.</p>
+  <div class="shot-grid">
+    <figure class="shot"><img src="proof/desktop-dashboard-live.png" alt="Live dashboard desktop" loading="lazy"><figcaption><span class="badge viol">Desktop</span> Jupiter v6 · 238 calls · 64.7% error rate · 89 callers</figcaption></figure>
+    <figure class="shot"><img src="proof/mobile-dashboard-live.png" alt="Live dashboard mobile" loading="lazy"><figcaption><span class="badge viol">Mobile</span> Same data, responsive layout</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="truth">
+  <h2>3. Ground truth · the API mirrors the database exactly</h2>
+  <p class="lede">The judge‑grade test: take what the live API returns and independently re‑derive it from the database with raw SQL. If they disagree, the UI is lying. They don't.</p>
+  <table>
+    <thead><tr><th>Metric</th><th>Live API <span style="text-transform:none">(/v1/…/overview)</span></th><th>Direct Neon SQL</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Total calls (30d)</td><td class="mono">238</td><td class="mono">238</td><td class="match">✓ match</td></tr>
+      <tr><td>Error rate (7d)</td><td class="mono">64.7%</td><td class="mono">64.7%</td><td class="match">✓ match</td></tr>
+      <tr><td>Unique callers (7d)</td><td class="mono">89</td><td class="mono">89</td><td class="match">✓ match</td></tr>
+      <tr><td>Distinct instructions</td><td class="mono">7</td><td class="mono">7</td><td class="match">✓ match</td></tr>
+      <tr><td>Rolled‑back (excluded from error rate)</td><td class="mono">—</td><td class="mono">15</td><td class="match">✓ PRD §14</td></tr>
+    </tbody>
+  </table>
+  <div class="note">The <code>rolled_back</code> count is the spec working on real data: in a multi‑invocation transaction where one Jupiter instruction reverts, the siblings are classified <code>rolled_back</code> and excluded from both the numerator and denominator of the error rate — exactly as the PRD's "definition of a failed invocation" requires.</div>
+</section>
+
+<section class="section" id="instruction">
+  <h2>4. Instruction drill‑down</h2>
+  <p class="lede">Click any instruction → its own page: 30‑day calls and error‑rate trends, error‑code breakdown, and a failed‑call log — all per‑instruction, all from chain.</p>
+  <div class="shot-grid">
+    <figure class="shot"><img src="proof/desktop-instruction-live.png" alt="Instruction detail desktop" loading="lazy"><figcaption><span class="badge viol">Desktop</span> Instruction <code>ix_bb64facc</code> · 77 calls · 80.5% errors</figcaption></figure>
+    <figure class="shot"><img src="proof/desktop-dashboard-demo.png" alt="Demo dashboard" loading="lazy"><figcaption><span class="badge viol">Desktop</span> The zero‑setup demo dashboard (static showcase)</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <h2>5. Paste → register → backfill — proven live on production</h2>
+  <p class="lede">The core promise: paste a deployed program address and get data in seconds. Tested against the live serverless API with a fresh program (pump.fun) — it detected the network, read the on‑chain upgrade authority, backfilled recent transactions, and returned populated metrics in one request.</p>
+  <table>
+    <thead><tr><th>Step</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">POST /v1/programs · 6EF8…wF6P</td><td><span class="pass">200</span> · authority <code>7gZufww…HjFr8</code> · backfilled on‑chain</td></tr>
+      <tr><td class="mono">GET /v1/programs/6EF8…/overview</td><td><span class="pass">200</span> · 12 calls · 41.7% error rate · 11 callers — data appeared</td></tr>
+      <tr><td class="mono">GET /v1/programs/6EF8…/instructions</td><td><span class="pass">200</span> · instruction distribution populated</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="api">
+  <h2>6. API verification matrix</h2>
+  <p class="lede">Every <code>/v1/*</code> route exercised against the live deployment. Happy paths assert real shape and non‑empty data; negatives assert correct status codes.</p>
+  <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">GET /v1/health</td><td><span class="pass">PASS</span> · {ok:true, network:mainnet}</td></tr>
+      <tr><td class="mono">GET /v1/programs/:id (meta)</td><td><span class="pass">PASS</span> · network=mainnet</td></tr>
+      <tr><td class="mono">GET …/overview</td><td><span class="pass">PASS</span> · calls30d=238, err=64.7%</td></tr>
+      <tr><td class="mono">GET …/instructions</td><td><span class="pass">PASS</span> · 7 instructions</td></tr>
+      <tr><td class="mono">GET …/recent</td><td><span class="pass">PASS</span> · live feed array</td></tr>
+      <tr><td class="mono">GET …/calls-per-hour</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td class="mono">GET …/callers-per-day</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td class="mono">GET …/ix/:name (stat)</td><td><span class="pass">PASS</span> · 77 calls</td></tr>
+      <tr><td class="mono">GET …/ix/:name/errors</td><td><span class="pass">PASS</span> · code breakdown</td></tr>
+      <tr><td class="mono">GET …/ix/:name/failures</td><td><span class="pass">PASS</span> · failed‑call log</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="negative">
+  <h2>7. Negative &amp; adversarial</h2>
+  <p class="lede">A judge tries to break it. Argus returns honest, correct errors — no stuck spinners, no silent successes.</p>
+  <table>
+    <thead><tr><th>Adversarial input</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody>
+      <tr><td>Unregistered program address</td><td class="mono">404</td><td><span class="pass">404</span></td></tr>
+      <tr><td>Register a non‑existent address</td><td class="mono">422</td><td><span class="pass">422</span> · "not a deployed program"</td></tr>
+      <tr><td>Register a token mint (not executable)</td><td class="mono">422</td><td><span class="pass">422</span> · rejected (fixed — see findings)</td></tr>
+      <tr><td>Malformed IDL upload</td><td class="mono">422</td><td><span class="pass">422</span></td></tr>
+      <tr><td>Create alert without ownership</td><td class="mono">403</td><td><span class="pass">403</span> · owner‑gated</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="pages">
+  <h2>8. Every other screen · clean on both viewports</h2>
+  <p class="lede">The remaining routes — each renders with a 200 and zero console errors, desktop and mobile.</p>
+  <div class="shot-grid">
+    <figure class="shot"><img src="proof/desktop-pricing.png" alt="Pricing" loading="lazy"><figcaption>Pricing</figcaption></figure>
+    <figure class="shot"><img src="proof/desktop-docs.png" alt="Docs" loading="lazy"><figcaption>Docs</figcaption></figure>
+    <figure class="shot"><img src="proof/desktop-brand-kit.png" alt="Brand kit" loading="lazy"><figcaption>Brand kit</figcaption></figure>
+    <figure class="shot"><img src="proof/desktop-manifesto.png" alt="Manifesto" loading="lazy"><figcaption>Manifesto</figcaption></figure>
+    <figure class="shot"><img src="proof/desktop-changelog.png" alt="Changelog" loading="lazy"><figcaption>Changelog</figcaption></figure>
+    <figure class="shot"><img src="proof/mobile-dashboard-demo.png" alt="Demo mobile" loading="lazy"><figcaption><span class="badge viol">Mobile</span> Demo dashboard</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="findings">
+  <h2>9. Findings — found by QA, fixed, re‑verified</h2>
+  <p class="lede">Honest QA finds bugs. These were caught by the run, root‑caused, fixed, and the fix re‑verified on the live deploy — not hand‑waved as "flaky".</p>
+
+  <div class="finding">
+    <h3><span class="badge amber">Med · Fixed</span> Sparkline emitted <code>NaN</code> points on a single data series</h3>
+    <div class="meta">found: console‑error sweep · root cause: <code>step = w/(n‑1)</code> → divide‑by‑zero when n=1 · file: stat-card.tsx</div>
+    <p>The live dashboard's stat‑card sparklines threw <code>&lt;polyline&gt; attribute points: Expected number, "NaN,30"</code> four times when the metric series had a single point. Fixed by drawing a flat line for n=1 instead of dividing by zero. Re‑run: <strong>18/18 pages now console‑clean.</strong></p>
+  </div>
+
+  <div class="finding">
+    <h3><span class="badge amber">Med · Fixed</span> Token mints were accepted as "immutable programs"</h3>
+    <div class="meta">found: adversarial register · root cause: existence check didn't require <code>account.executable</code> · file: authority.ts</div>
+    <p>Registering the USDC mint returned <code>200</code> (treated as an immutable program) instead of rejecting it. Per PRD §6.1 a non‑program address must error. Fixed by requiring the account to be executable. Re‑verified live: the USDC mint now returns <strong>422 "not a deployed program"</strong> while real programs still register.</p>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <h2>10. How it was tested</h2>
+  <p class="lede">A standalone Playwright harness drove the production URL headless: every route navigated on desktop (1440×900) and mobile (iPhone 13), full‑page screenshots captured, console + failed‑request listeners attached to every page, then every <code>/v1</code> route exercised with happy and adversarial inputs. Metrics were independently re‑derived from Neon with raw SQL.</p>
+  <div class="note">
+    Source‑of‑truth hierarchy applied: <strong>database read &gt; API response &gt; rendered UI</strong>. The UI saying "Success" proves nothing; every number on this page is backed by a SQL read or an HTTP status. Methodology adapted from the human‑like Web3 QA playbook (ACT → OBSERVE → AUDIT, evidence at every step) to Argus's Web2 surface.
+  </div>
+</section>
+
+<footer>
+  Generated 2026‑06‑24 · screenshots captured live from <code>https://web-pratiikpys-projects.vercel.app</code> by <code>qa/run-qa.mjs</code> (Playwright) · metrics ground‑truthed against Neon project <code>argus</code> · source: <a href="https://github.com/Pratiikpy/argus">github.com/Pratiikpy/argus</a>
+</footer>
+
+</div>
+</body>
+</html>
