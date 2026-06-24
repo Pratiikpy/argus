@@ -1,8 +1,9 @@
 // Typed client for the Argus backend (apps/api). Base URL is configurable so
 // the same build works locally and in production (Vercel -> Railway).
+// Same-origin by default: the API is served by this app's own server routes
+// under /v1/*. VITE_API_URL can override to point at an external backend.
 export const API_BASE =
-  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ??
-  "http://localhost:8787";
+  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "";
 
 export class ApiError extends Error {
   constructor(
@@ -88,25 +89,25 @@ export interface ErrorCodeDTO {
 
 export const api = {
   base: API_BASE,
-  meta: (address: string) => get<ProgramMeta>(`/programs/${address}`),
+  meta: (address: string) => get<ProgramMeta>(`/v1/programs/${address}`),
   register: (address: string, network?: Network) =>
-    post<ProgramMeta & { program: string }>(`/programs`, { address, network }),
-  overview: (address: string) => get<OverviewDTO>(`/programs/${address}/overview`),
-  instructions: (address: string) => get<InstructionDTO[]>(`/programs/${address}/instructions`),
+    post<ProgramMeta & { program: string }>(`/v1/programs`, { address, network }),
+  overview: (address: string) => get<OverviewDTO>(`/v1/programs/${address}/overview`),
+  instructions: (address: string) => get<InstructionDTO[]>(`/v1/programs/${address}/instructions`),
   recent: (address: string, limit = 50) =>
-    get<RecentDTO[]>(`/programs/${address}/recent?limit=${limit}`),
+    get<RecentDTO[]>(`/v1/programs/${address}/recent?limit=${limit}`),
   callsPerHour: (address: string, days = 7) =>
-    get<HourlyDTO[]>(`/programs/${address}/calls-per-hour?days=${days}`),
+    get<HourlyDTO[]>(`/v1/programs/${address}/calls-per-hour?days=${days}`),
   callersPerDay: (address: string, days = 7) =>
-    get<CallersDayDTO[]>(`/programs/${address}/callers-per-day?days=${days}`),
+    get<CallersDayDTO[]>(`/v1/programs/${address}/callers-per-day?days=${days}`),
   ixStat: (address: string, name: string) =>
-    get<InstructionDTO>(`/programs/${address}/ix/${encodeURIComponent(name)}`),
+    get<InstructionDTO>(`/v1/programs/${address}/ix/${encodeURIComponent(name)}`),
   ixCallsPerHour: (address: string, name: string, days = 30) =>
-    get<HourlyDTO[]>(`/programs/${address}/ix/${encodeURIComponent(name)}/calls-per-hour?days=${days}`),
+    get<HourlyDTO[]>(`/v1/programs/${address}/ix/${encodeURIComponent(name)}/calls-per-hour?days=${days}`),
   ixErrors: (address: string, name: string) =>
-    get<ErrorCodeDTO[]>(`/programs/${address}/ix/${encodeURIComponent(name)}/errors`),
+    get<ErrorCodeDTO[]>(`/v1/programs/${address}/ix/${encodeURIComponent(name)}/errors`),
   ixFailures: (address: string, name: string, limit = 50) =>
-    get<RecentDTO[]>(`/programs/${address}/ix/${encodeURIComponent(name)}/failures?limit=${limit}`),
+    get<RecentDTO[]>(`/v1/programs/${address}/ix/${encodeURIComponent(name)}/failures?limit=${limit}`),
   createAlert: (
     address: string,
     rule: {
@@ -117,7 +118,7 @@ export const api = {
       discordWebhookUrl: string;
     },
   ) => post<{ id: string; enabled: boolean; testDelivery?: { ok: boolean; status: number | null } }>(
-    `/programs/${address}/alerts`,
+    `/v1/programs/${address}/alerts`,
     rule,
   ),
   // Does not throw on 403 — the body distinguishes claimed / no-match / immutable.
@@ -125,7 +126,7 @@ export const api = {
     address: string,
     wallet: string,
   ): Promise<{ claimed: boolean; error?: string; info?: { isImmutable: boolean } }> => {
-    const res = await fetch(`${API_BASE}/programs/${address}/claim`, {
+    const res = await fetch(`${API_BASE}/v1/programs/${address}/claim`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ wallet }),

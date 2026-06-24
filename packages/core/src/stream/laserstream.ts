@@ -40,7 +40,7 @@ export class LaserStreamSource implements TransactionStreamSource {
     // Lazy import via an indirect specifier so the optional peer dependency is
     // not resolved at build time. Cast through unknown to our structural type.
     const moduleId = "helius-laserstream";
-    const sdk = (await import(moduleId).catch(() => {
+    const sdk = (await import(/* @vite-ignore */ moduleId).catch(() => {
       throw new Error(
         "helius-laserstream is not installed. Add it as a dependency to use STREAM_SOURCE=laserstream.",
       );

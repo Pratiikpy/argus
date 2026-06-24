@@ -92,14 +92,17 @@ tsx --env-file=.env scripts/seed-from-chain.ts <PROGRAM_ID> mainnet 250 seed.sql
 
 ## Deploy
 
-- **Database** — Neon (already provisioned). Run `pnpm db:migrate` against the
-  production `DATABASE_URL`.
-- **Backend (`apps/api`)** — Railway. One web service (start: `pnpm api`) plus
-  optional worker services (`pnpm alerts`, `pnpm ingest <PROGRAM_ID>`). Set
-  `DATABASE_URL`, `HELIUS_API_KEY`, `NETWORK`, `APP_URL`.
-- **Frontend (`apps/web`)** — Vercel. Root directory `apps/web`, build `vite build`
-  (TanStack Start's nitro auto-selects the Vercel preset). Set
-  `VITE_API_URL` to the Railway API origin.
+**Live:** https://web-pratiikpys-projects.vercel.app — the whole app (frontend +
+the `/v1/*` API) runs on **Vercel** as a single project; the API routes are
+TanStack Start server routes that talk to **Neon** over its HTTP driver. See
+[`DEPLOY.md`](./DEPLOY.md) for the full setup. In short:
+
+- `apps/web` deploys to Vercel (root dir `apps/web`, build `vite build`). The SSR
+  handler is served by `api/index.mjs`; `vercel.json` rewrites all routes to it.
+- Env on Vercel: `DATABASE_URL`, `HELIUS_API_KEY`, `NETWORK`, `BACKFILL_MAX`.
+- The standalone `apps/api` Hono server + `pnpm alerts`/`pnpm ingest` workers
+  remain available for a long-running host (Railway) when you want the 60s alert
+  cron and continuous streaming.
 
 ## Switching to Helius LaserStream
 

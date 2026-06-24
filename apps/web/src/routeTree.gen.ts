@@ -15,9 +15,24 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as BrandKitRouteImport } from './routes/brand-kit'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as V1ProgramsRouteImport } from './routes/v1.programs'
+import { Route as V1HealthRouteImport } from './routes/v1.health'
 import { Route as PAddressRouteImport } from './routes/p.$address'
 import { Route as PAddressIndexRouteImport } from './routes/p.$address.index'
+import { Route as V1ProgramsIdRouteImport } from './routes/v1.programs.$id'
+import { Route as V1ProgramsIdRecentRouteImport } from './routes/v1.programs.$id.recent'
+import { Route as V1ProgramsIdOverviewRouteImport } from './routes/v1.programs.$id.overview'
+import { Route as V1ProgramsIdInstructionsRouteImport } from './routes/v1.programs.$id.instructions'
+import { Route as V1ProgramsIdIdlRouteImport } from './routes/v1.programs.$id.idl'
+import { Route as V1ProgramsIdClaimRouteImport } from './routes/v1.programs.$id.claim'
+import { Route as V1ProgramsIdCallsPerHourRouteImport } from './routes/v1.programs.$id.calls-per-hour'
+import { Route as V1ProgramsIdCallersPerDayRouteImport } from './routes/v1.programs.$id.callers-per-day'
+import { Route as V1ProgramsIdAlertsRouteImport } from './routes/v1.programs.$id.alerts'
 import { Route as PAddressIxNameRouteImport } from './routes/p.$address.ix.$name'
+import { Route as V1ProgramsIdIxNameRouteImport } from './routes/v1.programs.$id.ix.$name'
+import { Route as V1ProgramsIdIxNameFailuresRouteImport } from './routes/v1.programs.$id.ix.$name.failures'
+import { Route as V1ProgramsIdIxNameErrorsRouteImport } from './routes/v1.programs.$id.ix.$name.errors'
+import { Route as V1ProgramsIdIxNameCallsPerHourRouteImport } from './routes/v1.programs.$id.ix.$name.calls-per-hour'
 
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
@@ -49,6 +64,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V1ProgramsRoute = V1ProgramsRouteImport.update({
+  id: '/v1/programs',
+  path: '/v1/programs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V1HealthRoute = V1HealthRouteImport.update({
+  id: '/v1/health',
+  path: '/v1/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PAddressRoute = PAddressRouteImport.update({
   id: '/p/$address',
   path: '/p/$address',
@@ -59,11 +84,82 @@ const PAddressIndexRoute = PAddressIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PAddressRoute,
 } as any)
+const V1ProgramsIdRoute = V1ProgramsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => V1ProgramsRoute,
+} as any)
+const V1ProgramsIdRecentRoute = V1ProgramsIdRecentRouteImport.update({
+  id: '/recent',
+  path: '/recent',
+  getParentRoute: () => V1ProgramsIdRoute,
+} as any)
+const V1ProgramsIdOverviewRoute = V1ProgramsIdOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => V1ProgramsIdRoute,
+} as any)
+const V1ProgramsIdInstructionsRoute =
+  V1ProgramsIdInstructionsRouteImport.update({
+    id: '/instructions',
+    path: '/instructions',
+    getParentRoute: () => V1ProgramsIdRoute,
+  } as any)
+const V1ProgramsIdIdlRoute = V1ProgramsIdIdlRouteImport.update({
+  id: '/idl',
+  path: '/idl',
+  getParentRoute: () => V1ProgramsIdRoute,
+} as any)
+const V1ProgramsIdClaimRoute = V1ProgramsIdClaimRouteImport.update({
+  id: '/claim',
+  path: '/claim',
+  getParentRoute: () => V1ProgramsIdRoute,
+} as any)
+const V1ProgramsIdCallsPerHourRoute =
+  V1ProgramsIdCallsPerHourRouteImport.update({
+    id: '/calls-per-hour',
+    path: '/calls-per-hour',
+    getParentRoute: () => V1ProgramsIdRoute,
+  } as any)
+const V1ProgramsIdCallersPerDayRoute =
+  V1ProgramsIdCallersPerDayRouteImport.update({
+    id: '/callers-per-day',
+    path: '/callers-per-day',
+    getParentRoute: () => V1ProgramsIdRoute,
+  } as any)
+const V1ProgramsIdAlertsRoute = V1ProgramsIdAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => V1ProgramsIdRoute,
+} as any)
 const PAddressIxNameRoute = PAddressIxNameRouteImport.update({
   id: '/ix/$name',
   path: '/ix/$name',
   getParentRoute: () => PAddressRoute,
 } as any)
+const V1ProgramsIdIxNameRoute = V1ProgramsIdIxNameRouteImport.update({
+  id: '/ix/$name',
+  path: '/ix/$name',
+  getParentRoute: () => V1ProgramsIdRoute,
+} as any)
+const V1ProgramsIdIxNameFailuresRoute =
+  V1ProgramsIdIxNameFailuresRouteImport.update({
+    id: '/failures',
+    path: '/failures',
+    getParentRoute: () => V1ProgramsIdIxNameRoute,
+  } as any)
+const V1ProgramsIdIxNameErrorsRoute =
+  V1ProgramsIdIxNameErrorsRouteImport.update({
+    id: '/errors',
+    path: '/errors',
+    getParentRoute: () => V1ProgramsIdIxNameRoute,
+  } as any)
+const V1ProgramsIdIxNameCallsPerHourRoute =
+  V1ProgramsIdIxNameCallsPerHourRouteImport.update({
+    id: '/calls-per-hour',
+    path: '/calls-per-hour',
+    getParentRoute: () => V1ProgramsIdIxNameRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,8 +169,23 @@ export interface FileRoutesByFullPath {
   '/manifesto': typeof ManifestoRoute
   '/pricing': typeof PricingRoute
   '/p/$address': typeof PAddressRouteWithChildren
+  '/v1/health': typeof V1HealthRoute
+  '/v1/programs': typeof V1ProgramsRouteWithChildren
+  '/v1/programs/$id': typeof V1ProgramsIdRouteWithChildren
   '/p/$address/': typeof PAddressIndexRoute
   '/p/$address/ix/$name': typeof PAddressIxNameRoute
+  '/v1/programs/$id/alerts': typeof V1ProgramsIdAlertsRoute
+  '/v1/programs/$id/callers-per-day': typeof V1ProgramsIdCallersPerDayRoute
+  '/v1/programs/$id/calls-per-hour': typeof V1ProgramsIdCallsPerHourRoute
+  '/v1/programs/$id/claim': typeof V1ProgramsIdClaimRoute
+  '/v1/programs/$id/idl': typeof V1ProgramsIdIdlRoute
+  '/v1/programs/$id/instructions': typeof V1ProgramsIdInstructionsRoute
+  '/v1/programs/$id/overview': typeof V1ProgramsIdOverviewRoute
+  '/v1/programs/$id/recent': typeof V1ProgramsIdRecentRoute
+  '/v1/programs/$id/ix/$name': typeof V1ProgramsIdIxNameRouteWithChildren
+  '/v1/programs/$id/ix/$name/calls-per-hour': typeof V1ProgramsIdIxNameCallsPerHourRoute
+  '/v1/programs/$id/ix/$name/errors': typeof V1ProgramsIdIxNameErrorsRoute
+  '/v1/programs/$id/ix/$name/failures': typeof V1ProgramsIdIxNameFailuresRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -83,8 +194,23 @@ export interface FileRoutesByTo {
   '/docs': typeof DocsRoute
   '/manifesto': typeof ManifestoRoute
   '/pricing': typeof PricingRoute
+  '/v1/health': typeof V1HealthRoute
+  '/v1/programs': typeof V1ProgramsRouteWithChildren
+  '/v1/programs/$id': typeof V1ProgramsIdRouteWithChildren
   '/p/$address': typeof PAddressIndexRoute
   '/p/$address/ix/$name': typeof PAddressIxNameRoute
+  '/v1/programs/$id/alerts': typeof V1ProgramsIdAlertsRoute
+  '/v1/programs/$id/callers-per-day': typeof V1ProgramsIdCallersPerDayRoute
+  '/v1/programs/$id/calls-per-hour': typeof V1ProgramsIdCallsPerHourRoute
+  '/v1/programs/$id/claim': typeof V1ProgramsIdClaimRoute
+  '/v1/programs/$id/idl': typeof V1ProgramsIdIdlRoute
+  '/v1/programs/$id/instructions': typeof V1ProgramsIdInstructionsRoute
+  '/v1/programs/$id/overview': typeof V1ProgramsIdOverviewRoute
+  '/v1/programs/$id/recent': typeof V1ProgramsIdRecentRoute
+  '/v1/programs/$id/ix/$name': typeof V1ProgramsIdIxNameRouteWithChildren
+  '/v1/programs/$id/ix/$name/calls-per-hour': typeof V1ProgramsIdIxNameCallsPerHourRoute
+  '/v1/programs/$id/ix/$name/errors': typeof V1ProgramsIdIxNameErrorsRoute
+  '/v1/programs/$id/ix/$name/failures': typeof V1ProgramsIdIxNameFailuresRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -95,8 +221,23 @@ export interface FileRoutesById {
   '/manifesto': typeof ManifestoRoute
   '/pricing': typeof PricingRoute
   '/p/$address': typeof PAddressRouteWithChildren
+  '/v1/health': typeof V1HealthRoute
+  '/v1/programs': typeof V1ProgramsRouteWithChildren
+  '/v1/programs/$id': typeof V1ProgramsIdRouteWithChildren
   '/p/$address/': typeof PAddressIndexRoute
   '/p/$address/ix/$name': typeof PAddressIxNameRoute
+  '/v1/programs/$id/alerts': typeof V1ProgramsIdAlertsRoute
+  '/v1/programs/$id/callers-per-day': typeof V1ProgramsIdCallersPerDayRoute
+  '/v1/programs/$id/calls-per-hour': typeof V1ProgramsIdCallsPerHourRoute
+  '/v1/programs/$id/claim': typeof V1ProgramsIdClaimRoute
+  '/v1/programs/$id/idl': typeof V1ProgramsIdIdlRoute
+  '/v1/programs/$id/instructions': typeof V1ProgramsIdInstructionsRoute
+  '/v1/programs/$id/overview': typeof V1ProgramsIdOverviewRoute
+  '/v1/programs/$id/recent': typeof V1ProgramsIdRecentRoute
+  '/v1/programs/$id/ix/$name': typeof V1ProgramsIdIxNameRouteWithChildren
+  '/v1/programs/$id/ix/$name/calls-per-hour': typeof V1ProgramsIdIxNameCallsPerHourRoute
+  '/v1/programs/$id/ix/$name/errors': typeof V1ProgramsIdIxNameErrorsRoute
+  '/v1/programs/$id/ix/$name/failures': typeof V1ProgramsIdIxNameFailuresRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -108,8 +249,23 @@ export interface FileRouteTypes {
     | '/manifesto'
     | '/pricing'
     | '/p/$address'
+    | '/v1/health'
+    | '/v1/programs'
+    | '/v1/programs/$id'
     | '/p/$address/'
     | '/p/$address/ix/$name'
+    | '/v1/programs/$id/alerts'
+    | '/v1/programs/$id/callers-per-day'
+    | '/v1/programs/$id/calls-per-hour'
+    | '/v1/programs/$id/claim'
+    | '/v1/programs/$id/idl'
+    | '/v1/programs/$id/instructions'
+    | '/v1/programs/$id/overview'
+    | '/v1/programs/$id/recent'
+    | '/v1/programs/$id/ix/$name'
+    | '/v1/programs/$id/ix/$name/calls-per-hour'
+    | '/v1/programs/$id/ix/$name/errors'
+    | '/v1/programs/$id/ix/$name/failures'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -118,8 +274,23 @@ export interface FileRouteTypes {
     | '/docs'
     | '/manifesto'
     | '/pricing'
+    | '/v1/health'
+    | '/v1/programs'
+    | '/v1/programs/$id'
     | '/p/$address'
     | '/p/$address/ix/$name'
+    | '/v1/programs/$id/alerts'
+    | '/v1/programs/$id/callers-per-day'
+    | '/v1/programs/$id/calls-per-hour'
+    | '/v1/programs/$id/claim'
+    | '/v1/programs/$id/idl'
+    | '/v1/programs/$id/instructions'
+    | '/v1/programs/$id/overview'
+    | '/v1/programs/$id/recent'
+    | '/v1/programs/$id/ix/$name'
+    | '/v1/programs/$id/ix/$name/calls-per-hour'
+    | '/v1/programs/$id/ix/$name/errors'
+    | '/v1/programs/$id/ix/$name/failures'
   id:
     | '__root__'
     | '/'
@@ -129,8 +300,23 @@ export interface FileRouteTypes {
     | '/manifesto'
     | '/pricing'
     | '/p/$address'
+    | '/v1/health'
+    | '/v1/programs'
+    | '/v1/programs/$id'
     | '/p/$address/'
     | '/p/$address/ix/$name'
+    | '/v1/programs/$id/alerts'
+    | '/v1/programs/$id/callers-per-day'
+    | '/v1/programs/$id/calls-per-hour'
+    | '/v1/programs/$id/claim'
+    | '/v1/programs/$id/idl'
+    | '/v1/programs/$id/instructions'
+    | '/v1/programs/$id/overview'
+    | '/v1/programs/$id/recent'
+    | '/v1/programs/$id/ix/$name'
+    | '/v1/programs/$id/ix/$name/calls-per-hour'
+    | '/v1/programs/$id/ix/$name/errors'
+    | '/v1/programs/$id/ix/$name/failures'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -141,6 +327,8 @@ export interface RootRouteChildren {
   ManifestoRoute: typeof ManifestoRoute
   PricingRoute: typeof PricingRoute
   PAddressRoute: typeof PAddressRouteWithChildren
+  V1HealthRoute: typeof V1HealthRoute
+  V1ProgramsRoute: typeof V1ProgramsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -187,6 +375,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v1/programs': {
+      id: '/v1/programs'
+      path: '/v1/programs'
+      fullPath: '/v1/programs'
+      preLoaderRoute: typeof V1ProgramsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/health': {
+      id: '/v1/health'
+      path: '/v1/health'
+      fullPath: '/v1/health'
+      preLoaderRoute: typeof V1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/p/$address': {
       id: '/p/$address'
       path: '/p/$address'
@@ -201,12 +403,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PAddressIndexRouteImport
       parentRoute: typeof PAddressRoute
     }
+    '/v1/programs/$id': {
+      id: '/v1/programs/$id'
+      path: '/$id'
+      fullPath: '/v1/programs/$id'
+      preLoaderRoute: typeof V1ProgramsIdRouteImport
+      parentRoute: typeof V1ProgramsRoute
+    }
+    '/v1/programs/$id/recent': {
+      id: '/v1/programs/$id/recent'
+      path: '/recent'
+      fullPath: '/v1/programs/$id/recent'
+      preLoaderRoute: typeof V1ProgramsIdRecentRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/overview': {
+      id: '/v1/programs/$id/overview'
+      path: '/overview'
+      fullPath: '/v1/programs/$id/overview'
+      preLoaderRoute: typeof V1ProgramsIdOverviewRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/instructions': {
+      id: '/v1/programs/$id/instructions'
+      path: '/instructions'
+      fullPath: '/v1/programs/$id/instructions'
+      preLoaderRoute: typeof V1ProgramsIdInstructionsRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/idl': {
+      id: '/v1/programs/$id/idl'
+      path: '/idl'
+      fullPath: '/v1/programs/$id/idl'
+      preLoaderRoute: typeof V1ProgramsIdIdlRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/claim': {
+      id: '/v1/programs/$id/claim'
+      path: '/claim'
+      fullPath: '/v1/programs/$id/claim'
+      preLoaderRoute: typeof V1ProgramsIdClaimRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/calls-per-hour': {
+      id: '/v1/programs/$id/calls-per-hour'
+      path: '/calls-per-hour'
+      fullPath: '/v1/programs/$id/calls-per-hour'
+      preLoaderRoute: typeof V1ProgramsIdCallsPerHourRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/callers-per-day': {
+      id: '/v1/programs/$id/callers-per-day'
+      path: '/callers-per-day'
+      fullPath: '/v1/programs/$id/callers-per-day'
+      preLoaderRoute: typeof V1ProgramsIdCallersPerDayRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/alerts': {
+      id: '/v1/programs/$id/alerts'
+      path: '/alerts'
+      fullPath: '/v1/programs/$id/alerts'
+      preLoaderRoute: typeof V1ProgramsIdAlertsRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
     '/p/$address/ix/$name': {
       id: '/p/$address/ix/$name'
       path: '/ix/$name'
       fullPath: '/p/$address/ix/$name'
       preLoaderRoute: typeof PAddressIxNameRouteImport
       parentRoute: typeof PAddressRoute
+    }
+    '/v1/programs/$id/ix/$name': {
+      id: '/v1/programs/$id/ix/$name'
+      path: '/ix/$name'
+      fullPath: '/v1/programs/$id/ix/$name'
+      preLoaderRoute: typeof V1ProgramsIdIxNameRouteImport
+      parentRoute: typeof V1ProgramsIdRoute
+    }
+    '/v1/programs/$id/ix/$name/failures': {
+      id: '/v1/programs/$id/ix/$name/failures'
+      path: '/failures'
+      fullPath: '/v1/programs/$id/ix/$name/failures'
+      preLoaderRoute: typeof V1ProgramsIdIxNameFailuresRouteImport
+      parentRoute: typeof V1ProgramsIdIxNameRoute
+    }
+    '/v1/programs/$id/ix/$name/errors': {
+      id: '/v1/programs/$id/ix/$name/errors'
+      path: '/errors'
+      fullPath: '/v1/programs/$id/ix/$name/errors'
+      preLoaderRoute: typeof V1ProgramsIdIxNameErrorsRouteImport
+      parentRoute: typeof V1ProgramsIdIxNameRoute
+    }
+    '/v1/programs/$id/ix/$name/calls-per-hour': {
+      id: '/v1/programs/$id/ix/$name/calls-per-hour'
+      path: '/calls-per-hour'
+      fullPath: '/v1/programs/$id/ix/$name/calls-per-hour'
+      preLoaderRoute: typeof V1ProgramsIdIxNameCallsPerHourRouteImport
+      parentRoute: typeof V1ProgramsIdIxNameRoute
     }
   }
 }
@@ -225,6 +518,61 @@ const PAddressRouteWithChildren = PAddressRoute._addFileChildren(
   PAddressRouteChildren,
 )
 
+interface V1ProgramsIdIxNameRouteChildren {
+  V1ProgramsIdIxNameCallsPerHourRoute: typeof V1ProgramsIdIxNameCallsPerHourRoute
+  V1ProgramsIdIxNameErrorsRoute: typeof V1ProgramsIdIxNameErrorsRoute
+  V1ProgramsIdIxNameFailuresRoute: typeof V1ProgramsIdIxNameFailuresRoute
+}
+
+const V1ProgramsIdIxNameRouteChildren: V1ProgramsIdIxNameRouteChildren = {
+  V1ProgramsIdIxNameCallsPerHourRoute: V1ProgramsIdIxNameCallsPerHourRoute,
+  V1ProgramsIdIxNameErrorsRoute: V1ProgramsIdIxNameErrorsRoute,
+  V1ProgramsIdIxNameFailuresRoute: V1ProgramsIdIxNameFailuresRoute,
+}
+
+const V1ProgramsIdIxNameRouteWithChildren =
+  V1ProgramsIdIxNameRoute._addFileChildren(V1ProgramsIdIxNameRouteChildren)
+
+interface V1ProgramsIdRouteChildren {
+  V1ProgramsIdAlertsRoute: typeof V1ProgramsIdAlertsRoute
+  V1ProgramsIdCallersPerDayRoute: typeof V1ProgramsIdCallersPerDayRoute
+  V1ProgramsIdCallsPerHourRoute: typeof V1ProgramsIdCallsPerHourRoute
+  V1ProgramsIdClaimRoute: typeof V1ProgramsIdClaimRoute
+  V1ProgramsIdIdlRoute: typeof V1ProgramsIdIdlRoute
+  V1ProgramsIdInstructionsRoute: typeof V1ProgramsIdInstructionsRoute
+  V1ProgramsIdOverviewRoute: typeof V1ProgramsIdOverviewRoute
+  V1ProgramsIdRecentRoute: typeof V1ProgramsIdRecentRoute
+  V1ProgramsIdIxNameRoute: typeof V1ProgramsIdIxNameRouteWithChildren
+}
+
+const V1ProgramsIdRouteChildren: V1ProgramsIdRouteChildren = {
+  V1ProgramsIdAlertsRoute: V1ProgramsIdAlertsRoute,
+  V1ProgramsIdCallersPerDayRoute: V1ProgramsIdCallersPerDayRoute,
+  V1ProgramsIdCallsPerHourRoute: V1ProgramsIdCallsPerHourRoute,
+  V1ProgramsIdClaimRoute: V1ProgramsIdClaimRoute,
+  V1ProgramsIdIdlRoute: V1ProgramsIdIdlRoute,
+  V1ProgramsIdInstructionsRoute: V1ProgramsIdInstructionsRoute,
+  V1ProgramsIdOverviewRoute: V1ProgramsIdOverviewRoute,
+  V1ProgramsIdRecentRoute: V1ProgramsIdRecentRoute,
+  V1ProgramsIdIxNameRoute: V1ProgramsIdIxNameRouteWithChildren,
+}
+
+const V1ProgramsIdRouteWithChildren = V1ProgramsIdRoute._addFileChildren(
+  V1ProgramsIdRouteChildren,
+)
+
+interface V1ProgramsRouteChildren {
+  V1ProgramsIdRoute: typeof V1ProgramsIdRouteWithChildren
+}
+
+const V1ProgramsRouteChildren: V1ProgramsRouteChildren = {
+  V1ProgramsIdRoute: V1ProgramsIdRouteWithChildren,
+}
+
+const V1ProgramsRouteWithChildren = V1ProgramsRoute._addFileChildren(
+  V1ProgramsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BrandKitRoute: BrandKitRoute,
@@ -233,6 +581,8 @@ const rootRouteChildren: RootRouteChildren = {
   ManifestoRoute: ManifestoRoute,
   PricingRoute: PricingRoute,
   PAddressRoute: PAddressRouteWithChildren,
+  V1HealthRoute: V1HealthRoute,
+  V1ProgramsRoute: V1ProgramsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

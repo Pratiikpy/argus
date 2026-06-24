@@ -1,8 +1,42 @@
 # Deploying Argus
 
-Two Node services (API + web) + the Neon database. Recommended host: **Railway**
-for both services (long-running Node, supports the 60s alert cron and continuous
-ingest); Neon for Postgres.
+**Production runs entirely on Vercel** (frontend + API as serverless server
+routes) with Neon for Postgres. Live: https://web-pratiikpys-projects.vercel.app
+
+## Vercel (primary — single project)
+
+The web app (`apps/web`) embeds the API as TanStack Start server routes under
+`/v1/*`, backed by the Neon HTTP driver — so one Vercel deployment serves
+everything.
+
+```bash
+cd apps/web
+vercel link --yes
+# set production env (once):
+vercel env add DATABASE_URL production      # Neon connection string
+vercel env add HELIUS_API_KEY production
+vercel env add NETWORK production            # mainnet | devnet
+vercel env add BACKFILL_MAX production       # e.g. 40
+vercel deploy --prod --yes
+```
+
+Key files: `apps/web/vercel.json` (rewrites all routes to the SSR function,
+`includeFiles` the built server), `apps/web/api/index.mjs` (Vercel Web-handler
+wrapping the built `dist/server/server.js`). `vite.config.ts` sets
+`ssr.noExternal: true` so the serverless bundle is self-contained.
+
+Run migrations against the production DB once: `DATABASE_URL=... pnpm db:migrate`.
+
+Note: the 60s alert engine and continuous ingest are long-running and not part of
+the serverless deployment — run those on a Node host (below) when needed; the
+serverless app still registers programs and backfills recent history on demand.
+
+---
+
+## Railway (alternative — long-running Node, full workers)
+
+Two Node services (API + web) + Neon. Use this when you want the always-on alert
+cron and continuous ingest.
 
 ## 0. Database (Neon) — already provisioned
 

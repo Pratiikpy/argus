@@ -9,6 +9,11 @@ export default defineConfig({
     host: true,
     port: 3000,
   },
+  // Fully self-contained SSR bundle: inline ALL deps so the deployed serverless
+  // function has zero runtime node_modules dependency (avoids file-tracing gaps).
+  ssr: {
+    noExternal: true,
+  },
   plugins: [
     tsConfigPaths(),
     tailwindcss(),
