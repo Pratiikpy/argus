@@ -1,6 +1,6 @@
 {
-  "base": "https://web-pratiikpys-projects.vercel.app",
-  "startedAt": "2026-06-24T09:18:34.301Z",
+  "base": "https://argus-solana.vercel.app",
+  "startedAt": "2026-06-24T09:57:38.140Z",
   "pages": [
     {
       "viewport": "desktop",
@@ -201,7 +201,7 @@
     {
       "name": "unregistered program -> 404",
       "pass": true,
-      "detail": "status=404 ghost=6Dimj2zt…"
+      "detail": "status=404 ghost=2GsNf3Ro…"
     },
     {
       "name": "not-a-program register -> 422",
@@ -219,7 +219,7 @@
       "detail": "status=403"
     }
   ],
-  "finishedAt": "2026-06-24T09:20:16.630Z",
+  "finishedAt": "2026-06-24T09:59:23.136Z",
   "summary": {
     "pages": 18,
     "pagesClean": 18,

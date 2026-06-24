@@ -1,7 +1,7 @@
 # Deploying Argus
 
 **Production runs entirely on Vercel** (frontend + API as serverless server
-routes) with Neon for Postgres. Live: https://web-pratiikpys-projects.vercel.app
+routes) with Neon for Postgres. Live: https://argus-solana.vercel.app
 
 ## Vercel (primary — single project)
 

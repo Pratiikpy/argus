@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const BASE = process.env.QA_BASE ?? "https://web-pratiikpys-projects.vercel.app";
+const BASE = process.env.QA_BASE ?? "https://argus-solana.vercel.app";
 const JUP = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4";
 const DEMO = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
 const IX = "ix_bb64facc";
